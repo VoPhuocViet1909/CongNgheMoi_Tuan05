@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chỉnh Sửa Sản Phẩm</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+  <main class="container narrow">
+    <div class="form-wrapper">
+      <div class="form-header">
+        <h1><i class="fas fa-edit"></i> Chỉnh Sửa Sản Phẩm</h1>
+        <a class="btn-back" href="/products">
+          <i class="fas fa-arrow-left"></i> Quay lại
+        </a>
+      </div>
+
+      <form class="modern-form" action="/products/<%= product.id %>" method="POST" enctype="multipart/form-data">
+        <div class="form-grid">
+          <div class="form-section">
+            <div class="field-group">
+              <label class="field-label">
+                <i class="fas fa-tag"></i> Tên sản phẩm
+              </label>
+              <input required name="name" type="text" class="field-input" value="<%= product.name %>" placeholder="Nhập tên sản phẩm..." />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">
+                <i class="fas fa-dollar-sign"></i> Giá sản phẩm (VNĐ)
+              </label>
+              <input required name="price" type="number" step="1000" min="0" class="field-input" value="<%= product.price %>" placeholder="0" />
+            </div>
+
+            <div class="field-group full-width">
+              <label class="field-label">
+                <i class="fas fa-align-left"></i> Mô tả
+              </label>
+              <textarea name="description" rows="4" class="field-input" placeholder="Mô tả chi tiết sản phẩm..."><%= product.description || '' %></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="field-group">
+              <label class="field-label">
+                <i class="fas fa-image"></i> Hình ảnh sản phẩm
+              </label>
+              <div class="image-upload-wrapper">
+                <div class="image-preview <%= product.imageUrl ? 'has-image' : '' %>" id="imagePreview">
+                  <% if (product.imageUrl) { %>
+                    <img id="preview" src="<%= product.imageUrl %>" alt="<%= product.name %>" />
+                  <% } else { %>
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Chọn hoặc kéo thả ảnh vào đây</p>
+                    <img id="preview" style="display:none;" />
+                  <% } %>
+                </div>
+                <input name="imageFile" type="file" accept="image/*" class="file-input" id="imageFile" />
+                <p class="image-hint">Chọn ảnh mới để thay thế (nếu có)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="/products" class="btn btn-cancel">
+            <i class="fas fa-times"></i> Hủy
+          </a>
+          <button class="btn btn-primary" type="submit">
+            <i class="fas fa-save"></i> Lưu thay đổi
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const fileInput = document.getElementById('imageFile');
+    const preview = document.getElementById('preview');
+    const previewContainer = document.getElementById('imagePreview');
+
+    fileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+          previewContainer.classList.add('has-image');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    previewContainer.addEventListener('click', () => fileInput.click());
+  </script>
+</body>
+</html>

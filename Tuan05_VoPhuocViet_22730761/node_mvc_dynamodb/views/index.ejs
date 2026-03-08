@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Sản Phẩm</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1><i class="fas fa-box-open"></i> Quản Lý Sản Phẩm</h1>
+      <a class="button" href="/products/new">
+        <i class="fas fa-plus"></i> Thêm Sản Phẩm
+      </a>
+    </header>
+
+    <% if (products.length === 0) { %>
+      <div style="background: white; padding: 40px; text-align: center; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <i class="fas fa-inbox" style="font-size: 60px; color: #cbd5e0; margin-bottom: 16px;"></i>
+        <p style="color: #718096; font-size: 16px;">Chưa có sản phẩm nào. Hãy thêm sản phẩm đầu tiên!</p>
+      </div>
+    <% } else { %>
+      <table class="table">
+        <thead>
+          <tr>
+            <th><i class="fas fa-image"></i> Hình ảnh</th>
+            <th><i class="fas fa-tag"></i> Tên sản phẩm</th>
+            <th><i class="fas fa-dollar-sign"></i> Giá</th>
+            <th><i class="fas fa-align-left"></i> Mô tả</th>
+            <th><i class="fas fa-cog"></i> Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach((p) => { %>
+            <tr>
+              <td>
+                <% if (p.imageUrl) { %>
+                  <img class="thumb" src="<%= p.imageUrl %>" alt="<%= p.name %>" />
+                <% } else { %>
+                  <span class="thumb placeholder">—</span>
+                <% } %>
+              </td>
+              <td><strong><%= p.name %></strong></td>
+              <td style="color: #667eea; font-weight: 600;"><%= Number(p.price || 0).toLocaleString('vi-VN') %>đ</td>
+              <td><%= p.description || '—' %></td>
+              <td class="actions">
+                <a class="link" href="/products/<%= p.id %>/edit">
+                  <i class="fas fa-edit"></i> Sửa
+                </a>
+                <form action="/products/<%= p.id %>/delete" method="POST" onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm này?');">
+                  <button class="link danger" type="submit">
+                    <i class="fas fa-trash"></i> Xóa
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+</body>
+</html>
